@@ -1,0 +1,26 @@
+{
+  "name": "text-share-app",
+  "version": "1.0.0",
+  "description": "A secure text sharing application with password protection and permission control",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "bcrypt": "^5.1.0",
+    "crypto": "^1.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "text-sharing",
+    "password-protection",
+    "collaboration",
+    "secure-documents"
+  ],
+  "author": "Text Share App",
+  "license": "MIT"
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Text Share</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔐 Secure Text Share</h1>
+      <p>Share text securely with password protection</p>
+    </header>
+
+    <main id="main-content">
+      <!-- Create Document View -->
+      <section id="create-section" class="view">
+        <h2>Create New Document</h2>
+        <form id="create-form">
+          <div class="form-group">
+            <textarea id="document-content" placeholder="Enter your text here..." rows="10"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="create-password">Password:</label>
+            <input type="password" id="create-password" required>
+          </div>
+
+          <div class="form-group">
+            <label for="permission">Permission:</label>
+            <select id="permission">
+              <option value="view">View Only</option>
+              <option value="edit">Edit & View</option>
+            </select>
+          </div>
+
+          <button type="submit">Create Secure Document</button>
+        </form>
+
+        <div id="result" class="result hidden">
+          <h3>Your Document is Ready!</h3>
+          <p>Share this link with others:</p>
+          <div class="link-container">
+            <input type="text" id="share-link" readonly>
+            <button id="copy-link">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Access Document View -->
+      <section id="access-section" class="view hidden">
+        <h2>Access Document</h2>
+        <form id="access-form">
+          <div class="form-group">
+            <label for="document-id">Document ID:</label>
+            <input type="text" id="document-id" required>
+          </div>
+
+          <div class="form-group">
+            <label for="access-password">Password:</label>
+            <input type="password" id="access-password" required>
+          </div>
+
+          <button type="submit">Access Document</button>
+        </form>
+      </section>
+
+      <!-- View/Edit Document View -->
+      <section id="document-section" class="view hidden">
+        <div class="document-header">
+          <h2>Document Content</h2>
+          <div class="permission-indicator">
+            <span id="permission-status">Permission: <span id="perm-display"></span></span>
+          </div>
+        </div>
+
+        <form id="document-form">
+          <div class="form-group">
+            <textarea id="document-textarea" rows="15" disabled></textarea>
+          </div>
+
+          <div class="button-group">
+            <button type="button" id="back-btn">Back</button>
+            <button type="submit" id="save-btn" class="hidden">Save Changes</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>Secure Text Share &copy; 2026</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
